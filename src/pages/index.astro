@@ -1,79 +1,50 @@
 ---
+// Temporary notice page. The full home page is kept in _index.live.astro
+// (Astro does not publish files starting with "_").
+// To restore: delete this file and rename _index.live.astro back to index.astro.
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import WhyTheraNode from '../components/WhyTheraNode.astro';
-import Features from '../components/Features.astro';
-import TreeConcept from '../components/TreeConcept.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Comparison from '../components/Comparison.astro';
-import Privacy from '../components/Privacy.astro';
-import Safety from '../components/Safety.astro';
-import Screenshots from '../components/Screenshots.astro';
-import FAQ from '../components/FAQ.astro';
-import DownloadCTA from '../components/DownloadCTA.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import logo from '../assets/TheraNode_Logo.webp';
 ---
 
-<Layout>
-  <Navbar />
-  <Hero />
-  <WhyTheraNode />
-  <Features />
-  <TreeConcept />
-  <HowItWorks />
-  <Comparison />
-  <Privacy />
-  <Safety />
-  <Screenshots />
-  <FAQ />
-  <DownloadCTA />
-  <Contact />
-  <Footer />
+<Layout title="TheraNode — Temporarily Unavailable" description="The TheraNode website is temporarily unavailable.">
+  <main class="notice">
+    <Image src={logo} alt="TheraNode logo" width={72} height={72} class="notice-logo" />
+    <p class="notice-brand">TheraNode</p>
+
+    <section>
+      <h1>Our website is temporarily unavailable</h1>
+      <p>Please check back soon.</p>
+    </section>
+
+    <section lang="el">
+      <h2>Ο ιστότοπός μας δεν είναι προσωρινά διαθέσιμος</h2>
+      <p>Δοκιμάστε ξανά σύντομα.</p>
+    </section>
+
+    <!-- One privacy link: the language switcher rewrites /privacy to /privacy-el when Greek is saved -->
+    <nav class="notice-links">
+      <a href="/privacy">Privacy Policy · Πολιτική Απορρήτου</a>
+      <a href="mailto:theranode.info@gmail.com">theranode.info@gmail.com</a>
+    </nav>
+  </main>
 </Layout>
 
-<script>
-  // ── Scroll Reveal via Intersection Observer ──
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // ── Navbar scroll shadow ──
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar?.classList.toggle('scrolled', window.scrollY > 20);
-  });
-
-  // ── Mobile hamburger toggle ──
-  const hamburger = document.getElementById('nav-hamburger');
-  const navLinks = document.getElementById('nav-links');
-  hamburger?.addEventListener('click', () => {
-    navLinks?.classList.toggle('open');
-  });
-  // Close mobile menu when a link is clicked
-  navLinks?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks?.classList.remove('open'));
-  });
-
-  // ───── FAQ Accordion ─────
-  document.querySelectorAll('[data-faq]').forEach(item => {
-    const trigger = item.querySelector('.faq-trigger');
-    trigger?.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      // Close all others
-      document.querySelectorAll('[data-faq]').forEach(other => other.classList.remove('open'));
-      // Toggle current
-      if (!isOpen) item.classList.add('open');
-      // Update aria
-      trigger.setAttribute('aria-expanded', String(!isOpen));
-    });
-  });
-</script>
+<style>
+  .notice {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .notice-logo { border-radius: 16px; }
+  .notice-brand { font-size: 22px; font-weight: 700; color: var(--primary-dark); }
+  h1, h2 { font-size: 22px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+  section p { color: var(--text-secondary); }
+  .notice-links { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .notice-links a { color: var(--primary-dark); text-decoration: underline; font-size: 14px; }
+</style>
